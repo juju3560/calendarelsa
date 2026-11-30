@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendrier de l'Avent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tendre et soigné, un cadeau fait main avec une finition de papeterie
+   IDEA: un calendrier en carton gaufré, portes en papier ivoire, rose poudré et velours, poignées dorées
+   PICTURE: guirlande lumineuse en tête, puis la grille des 24 portes dans un cadre, la 24 en grand
+   COLOUR and TYPE: bordeaux velours, ivoire, rose poudré, or doux; Fraunces (chiffres dorés, titres), Nunito Sans pour le texte
+   LAYOUT: en-tête centré, grille encadrée 4 colonnes sur téléphone / 7 sur grand écran, fiche en papier qui monte du bas */
+:root{color-scheme:light dark;
+--bg:light-dark(#6c1130,#22060d);--bg2:light-dark(#4f0b21,#160308);
+--cream:#fff3ec;--soft:light-dark(#f1c9cf,#cfa2ab);
+--gold:#e6c27c;--goldhi:#fff0c8;--goldlo:#b0803a;--wine:#5c0d24;
+--paper:light-dark(#fffaf4,#1f0a0f);--ink:light-dark(#2c0a13,#f6e8e3);--muted:light-dark(#86606a,#c7a3ab);
+--line:light-dark(#efdfd7,#3b1820);--field:light-dark(#fff,#2b1016)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--cream);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background:radial-gradient(rgba(255,230,190,.35) 1px,transparent 1.5px) 0 0/53px 53px,radial-gradient(rgba(255,230,190,.2) 1px,transparent 1.5px) 26px 31px/71px 71px,radial-gradient(110% 55% at 50% 0,light-dark(#94284a,#4a1020),transparent 65%),radial-gradient(140% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.35)),var(--bg)}
+.lights{display:block;width:100%;height:66px}
+.lights .wire{fill:none;stroke:rgba(25,4,9,.85);stroke-width:2}
+.lights .cap{fill:#2a1a12}
+.lights .glow{opacity:.28}
+.lights .b{animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.55}}
+.top{max-width:760px;margin:0 auto;padding:8px max(4vw,16px) 22px;text-align:center}
+.kicker{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);font:italic 500 17px Fraunces,Georgia,serif;margin:0 0 8px}
+.kicker::before,.kicker::after{content:"";width:38px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.kicker::after{transform:scaleX(-1)}
+h1{font:italic 700 clamp(40px,9vw,64px)/1.02 Fraunces,Georgia,serif;margin:0 0 12px;text-wrap:balance;color:var(--cream);text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.intro{margin:0 auto;max-width:46ch;color:var(--soft);white-space:pre-wrap;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;grid-auto-flow:dense;max-width:980px;margin:0 auto;padding:14px;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.28));border:1px solid rgba(230,194,124,.28);border-radius:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 50px rgba(0,0,0,.25)}
+.wrap{padding:0 max(3vw,10px)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;padding:20px}}
+.door{position:relative;border:0;padding:0;margin:0;background:#22050c;border-radius:13px;perspective:900px;cursor:pointer;box-shadow:inset 0 4px 10px rgba(0,0,0,.6);color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+.s1{aspect-ratio:1}.w2{grid-column:span 2}.b2{grid-column:span 2;grid-row:span 2}
+.inside{position:absolute;inset:5px;border-radius:9px;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#fff1c4,#e9b45a 45%,#9c5a1d)}
+.inside svg{width:32%;max-width:46px;fill:#7a1532;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.leaf{position:absolute;inset:0;border-radius:13px;transform-origin:left center;transition:transform .9s cubic-bezier(.2,.75,.25,1),box-shadow .9s;display:grid;place-items:center;backface-visibility:hidden;
+background:linear-gradient(150deg,#fffaf3,#f4e6d8);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 0 rgba(0,0,0,.06),0 5px 12px rgba(0,0,0,.35)}
+.leaf::before{content:"";position:absolute;inset:6px;border:1px solid rgba(176,128,58,.45);border-radius:8px;pointer-events:none}
+.t1 .leaf{background:linear-gradient(150deg,#fde9e4,#f2c9c4)}
+.t2 .leaf{background:linear-gradient(150deg,#7a1734,#4c0a1d);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 5px 12px rgba(0,0,0,.4)}
+.t2 .leaf::before{border-color:rgba(230,194,124,.45)}
+.num{position:relative;font:italic 500 clamp(28px,7.5vw,42px)/1 Fraunces,Georgia,serif;color:var(--wine)}
+.t2 .num{background:linear-gradient(180deg,var(--goldhi),var(--gold) 45%,var(--goldlo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.b2 .num{font-size:clamp(64px,16vw,104px)}.w2 .num{font-size:clamp(34px,8.5vw,50px)}
+.knob{position:absolute;right:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--goldhi),var(--gold) 50%,var(--goldlo));box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.b2 .knob{width:11px;height:11px;margin-top:-5.5px;right:14px}
+.mot{position:absolute;left:11%;bottom:11%;width:clamp(10px,2.6vw,14px);fill:var(--goldlo);opacity:.7}
+.t2 .mot{fill:var(--gold)}
+.b2 .mot{width:clamp(16px,4vw,24px)}
+@media(hover:hover){.door:not(.open):hover .leaf{transform:rotateY(-12deg)}}
+.open .leaf{transform:rotateY(-72deg);box-shadow:-10px 6px 18px rgba(0,0,0,.45)}
+.today{box-shadow:0 0 0 2px var(--gold),0 0 22px 2px rgba(230,194,124,.45);animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 2px var(--gold),0 0 30px 6px rgba(230,194,124,.6)}}
+.tag{position:absolute;z-index:3;left:50%;top:-11px;transform:translateX(-50%);background:linear-gradient(180deg,var(--goldhi),var(--gold));color:var(--wine);font:800 13px/1 "Nunito Sans",sans-serif;padding:4px 9px;border-radius:99px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.door:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.door.shake .leaf{animation:shake .45s}
+@keyframes shake{25%{transform:rotateY(-12deg)}60%{transform:rotateY(-4deg)}}
+.status{max-width:760px;margin:0 auto;padding:18px max(4vw,16px) 44px;color:var(--soft);font-size:15px;text-align:center}
+.status strong{color:var(--gold);font:italic 700 18px Fraunces,Georgia,serif}
+/* fiche */
+.sheet{position:fixed;inset:0;background:rgba(18,0,5,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.on{display:flex}
+.card{position:relative;background:var(--paper);color:var(--ink);width:100%;max-width:540px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom));animation:up .4s cubic-bezier(.2,.75,.25,1);box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+.card::before{content:"";position:absolute;inset:8px;border:1px solid light-dark(rgba(176,128,58,.35),rgba(230,194,124,.2));border-radius:18px 18px 0 0;pointer-events:none}
+@media(min-width:640px){.sheet{align-items:center}.card,.card::before{border-radius:24px}.card::before{border-radius:18px}}
+@keyframes up{from{transform:translateY(50px);opacity:0}}
+.chead{position:relative;text-align:center;margin:0 0 18px;padding:4px 40px 0}
+.chead small{color:var(--goldlo);font:italic 500 16px Fraunces,Georgia,serif}
+.chead h2{font:italic 700 clamp(28px,7vw,36px)/1.1 Fraunces,Georgia,serif;margin:2px 0 0;color:light-dark(var(--wine),#f7d9dd)}
+.chead h2::first-letter{text-transform:uppercase}
+.chead::after{content:"";display:block;width:140px;height:9px;margin:14px auto 0;background:radial-gradient(circle,var(--gold) 2.5px,transparent 3px) center/9px 9px no-repeat,linear-gradient(90deg,transparent,var(--goldlo) 40%,transparent 46%,transparent 54%,var(--goldlo) 60%,transparent) center/100% 1px no-repeat}
+.x{position:absolute;top:-8px;right:-6px;width:44px;height:44px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:22px;cursor:pointer}
+.note{font:400 19px/1.7 Fraunces,Georgia,serif;white-space:pre-wrap;margin:0 0 22px;overflow-wrap:anywhere}
+.ph{display:block;width:calc(100% - 20px);margin:6px auto 22px;background:#fff;padding:10px 10px 30px;border-radius:4px;box-shadow:0 10px 24px rgba(40,0,10,.22),0 2px 4px rgba(40,0,10,.12);transform:rotate(-1.2deg)}
+.ph:nth-of-type(even){transform:rotate(1.4deg)}
+.voice{display:flex;flex-direction:column;gap:10px;background:light-dark(#fdf1ec,#2d1118);border:1px solid light-dark(rgba(176,128,58,.35),rgba(230,194,124,.25));border-radius:18px;padding:14px 16px;margin:0 0 16px}
+.voice span{display:flex;align-items:center;gap:10px;font:italic 500 17px Fraunces,Georgia,serif;color:light-dark(var(--wine),#f2c9cf)}
+.voice svg{width:30px;height:30px;padding:7px;border-radius:50%;background:var(--wine);fill:var(--gold);flex:none}
+.voice audio{width:100%;height:40px}
+.empty-msg{color:var(--muted);font:italic 400 18px/1.6 Fraunces,Georgia,serif;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--paper);color:var(--ink);border:1px solid rgba(176,128,58,.4);padding:12px 18px;border-radius:99px;font:italic 500 16px Fraunces,Georgia,serif;transition:.25s;z-index:30;max-width:90vw;text-align:center;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.leaf{transition:none}.card{animation:none}.door.shake .leaf,.today,.lights .b{animation:none}}
+</style>
+</head>
+<body>
+<svg class="lights" id="lights" viewBox="0 0 1000 66" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<header class="top">
+  <p class="kicker">Calendrier de l'Avent 2026</p>
+  <h1 id="title">Pour toi</h1>
+  <p class="intro" id="intro">Une case par jour, du 1er au 24 décembre.</p>
+</header>
+<div class="wrap"><main class="grid" id="grid" aria-label="Les 24 cases"></main></div>
+<div class="status" id="status"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="card" id="card"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const ORDER=[7,13,1,20,4,16,24,10,2,18,22,5,11,15,3,19,8,23,12,6,17,21,9,14];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+const MIC='<svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-2.6a8 8 0 0 0 7-7.9z"/></svg>';
+const MOT=[
+'<svg class="mot" viewBox="0 0 24 24"><path d="M12 2l2.6 6.6L22 9.3l-5.6 4.8L18.2 22 12 18l-6.2 4 1.8-7.9L2 9.3l7.4-.7z"/></svg>',
+'<svg class="mot" viewBox="0 0 24 24"><path d="M11 2h2v7.3l4.6-4.6 1.4 1.4L14.4 10.7H22v2h-7.6l4.6 4.6-1.4 1.4-4.6-4.6V22h-2v-7.9l-4.6 4.6-1.4-1.4 4.6-4.6H2v-2h7.6L5 6.1l1.4-1.4L11 9.3z"/></svg>',
+'<svg class="mot" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+'<svg class="mot" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="19" cy="12" r="2.4"/></svg>'];
+const S={sim:0,cfg:{},opened:new Set()};
+try{S.opened=new Set(JSON.parse(localStorage.getItem('avent-ouvertes')||'[]'))}catch(e){}
+const saveOpened=()=>{try{localStorage.setItem('avent-ouvertes',JSON.stringify([...S.opened]))}catch(e){}};
+const pad=n=>String(n).padStart(2,'0');
+function todayKey(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}}
+function curDay(){if(S.sim)return S.sim;const k=todayKey();if(k<'2026-12-01')return 0;if(k>'2026-12-24')return 25;return +k.slice(8,10)}
+const dayName=n=>(n===1?'1er':n)+' décembre';
+const dateLabel=n=>new Date(2026,11,n).toLocaleDateString('fr-FR',{weekday:'long'})+' '+dayName(n);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const REPO='juju3560/calendarelsa',BRANCH='main';
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+function renderHead(){const to=String(S.cfg.to||'').trim();$('#title').textContent=to?'Pour '+to:'Pour toi';$('#intro').textContent=String(S.cfg.intro||'').trim()||'Une case par jour, du 1er au 24 décembre.'}
+function renderGrid(){const cd=curDay();
+  $('#grid').innerHTML=ORDER.map((n,i)=>{const c=['door',n===24?'b2':n===1?'w2':'s1','t'+(n===24?2:[0,1,2,0,2,1,0][i%7])];let tag='';
+    if(n===cd&&!S.opened.has(n))tag='<span class="tag">Ouvre-moi</span>';if(n===cd)c.push('today');if(S.opened.has(n)&&n<=cd)c.push('open');
+    return '<button type="button" class="'+c.join(' ')+'" data-n="'+n+'" aria-label="Case '+n+'">'+tag+'<span class="inside">'+HEART+'</span><span class="leaf"><span class="num">'+n+'</span>'+MOT[i%4]+'<span class="knob"></span></span></button>'}).join('')}
+function renderStatus(){const st=$('#status');st.textContent='';const cd=curDay();const p=el('p');p.style.margin='0';
+  if(cd===0)p.textContent='La première case s’ouvre le 1er décembre.';
+  else if(cd>24)p.textContent='Toutes les cases sont ouvertes. Joyeux Noël.';
+  else{p.append('Aujourd’hui, c’est la case ');p.append(el('strong',null,String(cd)));p.append('.')}
+  st.append(p)}
+function render(){renderHead();renderGrid();renderStatus()}
+function openSheet(build){const c=$('#card');c.textContent='';build(c);$('#sheet').classList.add('on');document.body.style.overflow='hidden';const x=c.querySelector('.x');if(x)x.focus()}
+function closeSheet(){$('#sheet').classList.remove('on');document.body.style.overflow='';$('#card').textContent=''}
+function head(c,small,title){const h=el('div','chead');const d=el('div');d.append(el('small',null,small),el('h2',null,title));const x=el('button','x','×');x.type='button';x.setAttribute('aria-label','Fermer');x.onclick=closeSheet;h.append(d,x);c.append(h)}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contains('on'))closeSheet()});
+const IMG=/\.(jpe?g|png|webp|gif|heic|avif)$/i,AUD=/\.(m4a|mp3|wav|aac|ogg|opus)$/i,VID=/\.(mp4|mov|webm)$/i,TXT=/\.(txt|md)$/i;
+const fpath=(n,name)=>'cases/'+pad(n)+'/'+encodeURIComponent(name);
+async function openView(n){
+  let body;openSheet(c=>{head(c,'Case '+n,dateLabel(n));body=el('div');body.append(el('p','empty-msg','Ouverture…'));c.append(body)});
+  let files=null;
+  try{const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/cases/'+pad(n)+'?ref='+BRANCH,{headers:{Accept:'application/vnd.github+json'}});
+    if(r.status===404)files=[];else if(r.ok){const j=await r.json();files=Array.isArray(j)?j.filter(f=>f&&f.type==='file'&&typeof f.name==='string'&&!f.name.startsWith('.')).map(f=>f.name):[]}}catch(e){}
+  if(!body.isConnected)return;body.textContent='';
+  if(files===null){body.append(el('p','empty-msg','La case ne s’ouvre pas pour l’instant. Réessaie dans quelques minutes.'));return}
+  files.sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));
+  const txt=files.filter(f=>TXT.test(f)),media=files.filter(f=>IMG.test(f)||AUD.test(f)||VID.test(f));
+  if(!txt.length&&!media.length){body.append(el('p','empty-msg','Cette case n’est pas encore prête. Reviens un peu plus tard.'));return}
+  for(const f of txt){const p=el('p','note','');body.append(p);fetch(fpath(n,f),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{p.textContent=t.trim();if(!p.textContent)p.remove()}).catch(()=>p.remove())}
+  for(const f of media){const src=fpath(n,f);
+    if(IMG.test(f)){const im=el('img','ph');im.alt='Photo';im.loading='lazy';im.src=src;im.onerror=()=>im.remove();body.append(im)}
+    else if(AUD.test(f)){const w=el('div','voice');const lab=el('span');lab.innerHTML=MIC;lab.append('Message vocal');const a=el('audio');a.controls=true;a.preload='metadata';a.src=src;w.append(lab,a);body.append(w)}
+    else{const v=el('video','ph');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=src;body.append(v)}}
+}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.door');if(!b)return;const n=+b.dataset.n;
+  if(n>curDay()){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');toast('Encore un peu de patience : celle-ci s’ouvre le '+dayName(n)+'.');return}
+  if(!b.classList.contains('open')){b.classList.add('open');if(!S.sim){S.opened.add(n);saveOpened()}const t=b.querySelector('.tag');if(t)t.remove();setTimeout(()=>openView(n),reduce?0:620)}else openView(n)});
+const hs=()=>{const m=/^#test-(\d{1,2})$/.exec(location.hash);S.sim=m&&+m[1]>=1&&+m[1]<=24?+m[1]:0;render()};
+addEventListener('hashchange',hs);
+{const cols=['#ffd879','#ffb3c1','#fff3d6','#f7c76a','#ff9fb2'];let s='<path class="wire" d="M-20 6 Q250 62 500 8 Q750 62 1020 6"/>';
+ [0,500].forEach((o,si)=>[.1,.3,.5,.7,.9].forEach((t,j)=>{const x=o+500*t,y=8+100*t*(1-t)+4,k=si*5+j,c=cols[k%5];
+ s+='<g class="b" style="animation-delay:'+(k*.37).toFixed(2)+'s"><circle class="glow" cx="'+x+'" cy="'+(y+9)+'" r="13" fill="'+c+'"/><rect class="cap" x="'+(x-3)+'" y="'+(y-2)+'" width="6" height="5" rx="1"/><ellipse cx="'+x+'" cy="'+(y+9)+'" rx="4.5" ry="6.5" fill="'+c+'"/></g>'}));
+ $('#lights').innerHTML=s;}
+render();
+fetch('config.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==='object'){S.cfg=j;renderHead()}}).catch(()=>{});
+hs();
+}
+</script>
+</body>
+</html>
