@@ -1,0 +1,66 @@
+{
+  "title": "Quiz 👀",
+  "intro": "Aujourd’hui, petit quiz sur nous deux. On va voir si tu me connais aussi bien que tu le dis 😏",
+  "button": "Envoyer mes réponses",
+  "questions": [
+    {
+      "section": "À toi d’écrire",
+      "hint": "Réponds comme tu veux",
+      "q": "Quel a été le meilleur endroit où on est sortis ensemble ?"
+    },
+    {
+      "section": "À toi d’écrire",
+      "q": "Quel est mon plat préféré ?"
+    },
+    {
+      "section": "À toi d’écrire",
+      "q": "Où s’est passé notre premier rendez-vous ?"
+    },
+    {
+      "section": "À toi d’écrire",
+      "q": "Quelle chanson te fait le plus penser à nous ?"
+    },
+    {
+      "section": "À toi d’écrire",
+      "q": "Quel est ton souvenir préféré avec moi ?"
+    },
+    {
+      "section": "Choix",
+      "hint": "Quand tu clique sur (moi) c'est que c'est toi",
+      "q": "Qui a envoyé le premier message ?",
+      "choices": [
+        "Moi",
+        "Toi",
+        "On ne s’en souvient plus"
+      ]
+    },
+    {
+      "section": "Choix multiples",
+      "q": "Qui de nous deux est le plus souvent en retard ?",
+      "choices": [
+        "Moi",
+        "Toi",
+        "Autant l’un que l’autre"
+      ]
+    },
+    {
+      "section": "Choix multiples",
+      "q": "Qu’est-ce que je préfère faire avec toi un dimanche ?",
+      "choices": [
+        "Rester au lit et regarder un film",
+        "Sortir se balader",
+        "Aller au resto",
+        "Cuisiner ensemble"
+      ]
+    },
+    {
+      "section": "Choix multiples",
+      "q": "Qui a dit « je t’aime » en premier ? (j'ai vérifier attention🤨)",
+      "choices": [
+        "Moi",
+        "Toi",
+        "En même temps"
+      ]
+    }
+  ]
+}
