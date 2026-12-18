@@ -95,6 +95,19 @@ background:linear-gradient(150deg,#fffaf3,#f4e6d8);box-shadow:inset 0 1px 0 rgba
 .opt.ko{background:#b3304a;border-color:#b3304a;color:#fff}
 .ans{min-height:24px;margin:10px 0 0;font:italic 500 17px Fraunces,Georgia,serif;color:light-dark(var(--wine),#f2c9cf)}
 .score{text-align:center;font:italic 700 20px Fraunces,Georgia,serif;color:light-dark(var(--wine),#f7d9dd);margin:0 0 20px}
+.qf{margin:0 0 22px}
+.qf h3{font:italic 700 24px/1.2 Fraunces,Georgia,serif;margin:0 0 6px;text-align:center;color:light-dark(var(--wine),#f7d9dd)}
+.qf .qi{text-align:center;margin:0 0 18px;font:400 17px/1.6 Fraunces,Georgia,serif}
+.qs{font:800 13px "Nunito Sans",sans-serif;color:var(--goldlo);margin:18px 0 6px}
+.qq{margin:0 0 14px}
+.qq label{display:block;font:600 16px/1.4 "Nunito Sans",sans-serif;margin:0 0 6px}
+.qq small{display:block;color:var(--muted);font-size:13px;margin:-2px 0 6px}
+.qq textarea{width:100%;font:16px/1.5 "Nunito Sans",sans-serif;color:var(--ink);background:light-dark(#fff,#2d1118);border:1.5px solid light-dark(rgba(176,128,58,.4),rgba(230,194,124,.3));border-radius:12px;padding:10px 12px;resize:vertical}
+.qq .opts{grid-template-columns:1fr}
+.opt.sel{background:var(--wine);border-color:var(--wine);color:#fff}
+.send{display:block;width:100%;min-height:50px;margin:16px 0 8px;border:0;border-radius:99px;background:var(--wine);color:#fff;font:800 16px "Nunito Sans",sans-serif;cursor:pointer}
+.sendmsg{text-align:center;font-size:15px;color:var(--muted);margin:0}
+.sendmsg a{color:light-dark(var(--wine),#f2c9cf);font-weight:800}
 .empty-msg{color:var(--muted);font:italic 400 18px/1.6 Fraunces,Georgia,serif;text-align:center}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--paper);color:var(--ink);border:1px solid rgba(176,128,58,.4);padding:12px 18px;border-radius:99px;font:italic 500 16px Fraunces,Georgia,serif;transition:.25s;z-index:30;max-width:90vw;text-align:center;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -169,6 +182,30 @@ function quizBlock(n,f,i,state){
     if(ok){state.good++;ans.textContent='Bravo, c\u2019était bien le '+fmtD(real)+' !'}else{b.classList.add('ko');ans.textContent='Raté\u2026 c\u2019était le '+fmtD(real)+'.'}
     state.done++;if(state.done===state.total){state.out.textContent='Score : '+state.good+' / '+state.total}};box.append(b)});
   w.append(box,ans);return w}
+async function quizForm(n,body){
+  let q;try{const r=await fetch(fpath(n,'quiz.json'),{cache:'no-store'});q=await r.json()}catch(e){return}
+  if(!q||!Array.isArray(q.questions))return;
+  const key='avent-quiz-'+n;let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  const keep=()=>{try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}};
+  const w=el('div','qf');w.append(el('h3',null,String(q.title||'Quiz')));if(q.intro)w.append(el('p','qi',String(q.intro)));
+  let last='';
+  q.questions.forEach((it,i)=>{if(!it||typeof it!=='object')return;
+    if(it.section&&it.section!==last){last=String(it.section);w.append(el('p','qs',last))}
+    const d=el('div','qq');const id='qq'+n+'-'+i;const lab=el('label',null,(i+1)+'. '+String(it.q||''));lab.htmlFor=id;d.append(lab);
+    if(it.hint)d.append(el('small',null,String(it.hint)));
+    if(Array.isArray(it.choices)){const box=el('div','opts');it.choices.forEach(c=>{const b=el('button','opt',String(c));b.type='button';if(saved[i]===String(c))b.classList.add('sel');
+        b.onclick=()=>{box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');saved[i]=String(c);keep()};box.append(b)});d.append(box)}
+    else{const t=el('textarea');t.id=id;t.rows=2;t.value=saved[i]||'';t.oninput=()=>{saved[i]=t.value;keep()};d.append(t)}
+    w.append(d)});
+  const btn=el('button','send',String(q.button||'Envoyer mes réponses'));btn.type='button';const msg=el('p','sendmsg','');
+  btn.onclick=async()=>{const lines=['Mes réponses au quiz du '+dayName(n)+' :',''];
+    q.questions.forEach((it,i)=>{if(it&&it.q){lines.push((i+1)+'. '+it.q);lines.push('→ '+((saved[i]||'').trim()||'(pas répondu)'));lines.push('')}});
+    const text=lines.join('\n');msg.textContent='';
+    try{if(navigator.share){await navigator.share({text});msg.textContent='Envoyé !';return}}catch(e){if(e&&e.name==='AbortError')return}
+    let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+    msg.append(ok?'Réponses copiées : colle-les-moi en message, ou ':'Envoie-moi tes réponses ');
+    const a=el('a',null,ok?'envoie-les sur WhatsApp':'sur WhatsApp');a.href='https://wa.me/?text='+encodeURIComponent(text);a.target='_blank';a.rel='noopener';msg.append(a,'.')};
+  w.append(btn,msg);body.append(w)}
 async function openView(n){
   let body;openSheet(c=>{head(c,'Case '+n,dateLabel(n));body=el('div');body.append(el('p','empty-msg','Ouverture…'));c.append(body)});
   let files=null;
@@ -178,8 +215,10 @@ async function openView(n){
   if(files===null){body.append(el('p','empty-msg','La case ne s’ouvre pas pour l’instant. Réessaie dans quelques minutes.'));return}
   files.sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));
   const txt=files.filter(f=>TXT.test(f)),quiz=files.filter(f=>QZ.test(f)),media=files.filter(f=>!QZ.test(f)&&(IMG.test(f)||AUD.test(f)||VID.test(f)));
-  if(!txt.length&&!media.length&&!quiz.length){body.append(el('p','empty-msg','Cette case n’est pas encore prête. Reviens un peu plus tard.'));return}
+  const hasQF=files.includes('quiz.json');
+  if(!txt.length&&!media.length&&!quiz.length&&!hasQF){body.append(el('p','empty-msg','Cette case n’est pas encore prête. Reviens un peu plus tard.'));return}
   for(const f of txt){const p=el('p','note','');body.append(p);fetch(fpath(n,f),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{p.textContent=t.trim();if(!p.textContent)p.remove()}).catch(()=>p.remove())}
+  if(hasQF)await quizForm(n,body);
   if(quiz.length){const st={good:0,done:0,total:quiz.length,out:el('p','score','')};quiz.forEach((f,i)=>body.append(quizBlock(n,f,i,st)));body.append(st.out)}
   for(const f of media){const src=fpath(n,f);
     if(IMG.test(f)){const im=el('img','ph');im.alt='Photo';im.loading='lazy';im.src=src;im.onerror=()=>im.remove();body.append(im)}
